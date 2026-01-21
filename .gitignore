@@ -1,0 +1,9 @@
+# Ignore Secrets
+.env
+credentials.json
+token.json
+
+# Ignore Data
+*.parquet
+/data
+__pycache__/

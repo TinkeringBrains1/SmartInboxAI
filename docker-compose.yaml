@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  # 1. Main API Service
+  smart-inbox-app:
+    build: .
+    container_name: inbox_brain
+    ports:
+      - "80:8000"  # We map host 8080 to container 8000
+    volumes:
+      - ./src:/app/src # Live coding: changes in 'src' reflect instantly
+      - ./models:/app/models  # Maps your local 'models' folder to '/app/models' inside
+    depends_on:
+      - vector_db
+      - db
+    networks:
+      - ai_network
+    environment:
+      - CHROMA_HOST=vector_db
+      - CHROMA_PORT=8000
+
+  # 2. Relational DB
+  db:
+    image: postgres:15-alpine
+    container_name: smart_inbox_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    networks:
+      - ai_network
+
+  # 3. Vector DB
+  vector_db:
+    image: chromadb/chroma:0.5.23
+    container_name: smart_inbox_chroma
+    ports:
+      - "8000:8000"
+    environment:
+      - IS_PERSISTENT=TRUE
+    networks:
+      - ai_network
+
+networks:
+  ai_network:
+    driver: bridge
