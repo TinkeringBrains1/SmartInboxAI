@@ -42,7 +42,7 @@ The system is built upon a **RAG (Retrieval-Augmented Generation) Architecture**
 Clone the repository and navigate to the project directory:
 
 ```bash
-git clone \[https://github.com/yourusername/smartinboxai.git\](https://github.com/yourusername/smartinboxai.git)  
+git clone https://github.com/TinkeringBrains1/SmartInboxAI.git  
 cd smartinboxai
 ```
 
