@@ -60,10 +60,10 @@ pip install \-r requirements.txt
 Create a .env file in the root directory with the following variables:  
 
 ```bash
-GEMINI\_API\_KEY=AIzaSy... (Obtain from Google AI Studio)  
-CHROMA\_HOST=localhost  
-CHROMA\_PORT=8000  
-EMBED\_MODEL=all-MiniLM-L6-v2
+GEMINI_API_KEY = ...
+CHROMA_HOST = localhost  
+CHROMA_PORT = 8000  
+EMBED_MODEL = all-MiniLM-L6-v2
 ```
 
 ### **5\. Google OAuth Configuration**
@@ -88,7 +88,7 @@ docker-compose up -d
 Fetch recent emails and generate vector embeddings. The initial run will trigger a browser-based authentication flow.  
 
 ```bash
-python src/ingest\_gmail.py
+python src/ingest_gmail.py
 ```
 
 ### **Step 3: Launch Interface**
